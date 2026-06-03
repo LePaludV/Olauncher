@@ -142,4 +142,14 @@
     <string name="new_year_wish_1">1月がどうだったかは関係ありません。これまで以上に良い結果を出すために、まだ今年の残りの期間があります。</string>
     <string name="cheers">乾杯!</string>
     <string name="notification_bar">通知バー</string>
+    <string name="folder">フォルダ</string>
+    <string name="set_app">アプリを設定</string>
+    <string name="create_folder">フォルダを作成</string>
+    <string name="edit_folder">フォルダのアプリを編集</string>
+    <string name="rename_folder">フォルダ名を変更</string>
+    <string name="remove_folder">フォルダを削除</string>
+    <string name="remove">削除</string>
+    <string name="save">保存</string>
+    <string name="select_apps_for_folder">フォルダに入れるアプリを選択</string>
+    <string name="folder_is_empty">フォルダは空です</string>
 </resources> <!-- Japanese -->

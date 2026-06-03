@@ -164,4 +164,14 @@
     <string name="cheers">Cheers!</string>
     <string name="notification_bar">Notification bar</string>
     <string name="private_space">Private space</string>
+    <string name="folder">Folder</string>
+    <string name="set_app">Set app</string>
+    <string name="create_folder">Create folder</string>
+    <string name="edit_folder">Edit folder apps</string>
+    <string name="rename_folder">Rename folder</string>
+    <string name="remove_folder">Remove folder</string>
+    <string name="remove">Remove</string>
+    <string name="save">Save</string>
+    <string name="select_apps_for_folder">Select apps for the folder</string>
+    <string name="folder_is_empty">Folder is empty</string>
 </resources>

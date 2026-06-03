@@ -5,6 +5,18 @@ object Constants {
     object Key {
         const val FLAG = "flag"
         const val RENAME = "rename"
+        const val LOCATION = "location"
+        const val ACTION = "action"
+    }
+
+    // FragmentResult contract for the home slot long-press menu
+    const val SLOT_ACTION_RESULT = "slot_action_result"
+
+    object SlotAction {
+        const val SET_APP = "set_app"
+        const val EDIT_FOLDER = "edit_folder"
+        const val RENAME = "rename"
+        const val REMOVE = "remove"
     }
 
     object Dialog {
@@ -82,6 +94,17 @@ object Constants {
     const val FLAG_SET_CLOCK_APP = 13
     const val FLAG_SET_CALENDAR_APP = 14
     const val FLAG_SET_SCREEN_TIME_APP = 15
+
+    // Multi-select drawer to add/remove apps of the folder at a home slot. location = flag - 20
+    const val FOLDER_FLAG_OFFSET = 20
+    const val FLAG_SET_FOLDER_APP_1 = 21
+    const val FLAG_SET_FOLDER_APP_2 = 22
+    const val FLAG_SET_FOLDER_APP_3 = 23
+    const val FLAG_SET_FOLDER_APP_4 = 24
+    const val FLAG_SET_FOLDER_APP_5 = 25
+    const val FLAG_SET_FOLDER_APP_6 = 26
+    const val FLAG_SET_FOLDER_APP_7 = 27
+    const val FLAG_SET_FOLDER_APP_8 = 28
 
     const val REQUEST_CODE_ENABLE_ADMIN = 666
     const val REQUEST_CODE_LAUNCHER_SELECTOR = 678

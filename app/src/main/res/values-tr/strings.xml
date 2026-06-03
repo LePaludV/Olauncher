@@ -143,4 +143,14 @@
     <string name="new_year_wish_1">Ocak ayının nasıl geçtiği önemli değil. Her zamankinden daha iyisini yapmak için hala yılın geri kalanı var.</string>
     <string name="cheers">Şerefe!</string>
     <string name="notification_bar">Bildirim çubuğu</string>
+    <string name="folder">Klasör</string>
+    <string name="set_app">Uygulama ayarla</string>
+    <string name="create_folder">Klasör oluştur</string>
+    <string name="edit_folder">Klasör uygulamalarını düzenle</string>
+    <string name="rename_folder">Klasörü yeniden adlandır</string>
+    <string name="remove_folder">Klasörü kaldır</string>
+    <string name="remove">Kaldır</string>
+    <string name="save">Kaydet</string>
+    <string name="select_apps_for_folder">Klasör için uygulamaları seç</string>
+    <string name="folder_is_empty">Klasör boş</string>
 </resources><!-- Turkish -->

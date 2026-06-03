@@ -135,4 +135,14 @@
     <string name="app_usage_message">כדי להציג/להסתיר את זמן המסך שלך במסך הבית, אנא אפשר או בטל את הרשאת השימוש באפליקציה. הערה: לא נאספים נתוני שימוש באפליקציה. הכל מעובד במכשיר שלך.</string>
     <string name="pro_message">ל-Olauncher יש גם גרסת Pro בשם Pro Launcher. יש לה תכונות נוספות כמו מזג אוויר, ווידג\'טים, גופנים, תיקיות, טפטים של AMOLED וכן הלאה. זוהי גם הדרך הטובה ביותר לתמוך במפתחי Olauncher. תבדקו!</string>
     <string name="notification_bar">שורת ההתראות</string>
+    <string name="folder">תיקייה</string>
+    <string name="set_app">הגדרת אפליקציה</string>
+    <string name="create_folder">יצירת תיקייה</string>
+    <string name="edit_folder">עריכת אפליקציות התיקייה</string>
+    <string name="rename_folder">שינוי שם התיקייה</string>
+    <string name="remove_folder">הסרת התיקייה</string>
+    <string name="remove">הסרה</string>
+    <string name="save">שמירה</string>
+    <string name="select_apps_for_folder">בחר אפליקציות לתיקייה</string>
+    <string name="folder_is_empty">התיקייה ריקה</string>
 </resources>

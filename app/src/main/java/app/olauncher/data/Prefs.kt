@@ -5,6 +5,8 @@ import android.content.SharedPreferences
 import android.view.Gravity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.edit
+import org.json.JSONArray
+import org.json.JSONObject
 
 class Prefs(context: Context) {
     private val PREFS_FILENAME = "app.olauncher"
@@ -613,6 +615,84 @@ class Prefs(context: Context) {
             8 -> isShortcut8
             else -> false
         }
+    }
+
+    fun setAppName(location: Int, value: String) {
+        when (location) {
+            1 -> appName1 = value
+            2 -> appName2 = value
+            3 -> appName3 = value
+            4 -> appName4 = value
+            5 -> appName5 = value
+            6 -> appName6 = value
+            7 -> appName7 = value
+            8 -> appName8 = value
+        }
+    }
+
+    fun setAppPackage(location: Int, value: String) {
+        when (location) {
+            1 -> appPackage1 = value
+            2 -> appPackage2 = value
+            3 -> appPackage3 = value
+            4 -> appPackage4 = value
+            5 -> appPackage5 = value
+            6 -> appPackage6 = value
+            7 -> appPackage7 = value
+            8 -> appPackage8 = value
+        }
+    }
+
+    private fun folderAppsKey(location: Int): String = "FOLDER_APPS_$location"
+
+    private fun getFolderAppsRaw(location: Int): String =
+        prefs.getString(folderAppsKey(location), "").toString()
+
+    /** A home slot is a folder when it holds at least one app. Cheap check, no JSON parse. */
+    fun getIsFolder(location: Int): Boolean {
+        val raw = getFolderAppsRaw(location)
+        return raw.isNotBlank() && raw != "[]"
+    }
+
+    fun getFolderApps(location: Int): List<FolderApp> {
+        val raw = getFolderAppsRaw(location)
+        if (raw.isBlank()) return emptyList()
+        return try {
+            val array = JSONArray(raw)
+            val apps = ArrayList<FolderApp>(array.length())
+            for (i in 0 until array.length()) {
+                val o = array.getJSONObject(i)
+                apps.add(
+                    FolderApp(
+                        appLabel = o.optString("label"),
+                        appPackage = o.optString("package"),
+                        activityClassName = if (o.isNull("className")) null else o.optString("className"),
+                        userString = o.optString("user"),
+                        isShortcut = o.optBoolean("isShortcut", false),
+                        shortcutId = o.optString("shortcutId"),
+                    )
+                )
+            }
+            apps
+        } catch (e: Exception) {
+            e.printStackTrace()
+            emptyList()
+        }
+    }
+
+    fun setFolderApps(location: Int, apps: List<FolderApp>) {
+        val array = JSONArray()
+        for (app in apps) {
+            val o = JSONObject()
+            o.put("label", app.appLabel)
+            o.put("package", app.appPackage)
+            o.put("className", app.activityClassName ?: JSONObject.NULL)
+            o.put("user", app.userString)
+            o.put("isShortcut", app.isShortcut)
+            o.put("shortcutId", app.shortcutId)
+            array.put(o)
+        }
+        prefs.edit { putString(folderAppsKey(location), array.toString()).apply() }
     }
 
     fun setAppActivityClassName(location: Int, activityClassName: String) {

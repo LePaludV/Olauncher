@@ -145,4 +145,14 @@
     <string name="new_year_wish_1">Nem számít, hogyan telt a január. Még mindig van hátra az évből, hogy minden eddiginél jobban teljesíts.</string>
     <string name="cheers">Egészségére!</string>
     <string name="notification_bar">Értesítési sáv</string>
+    <string name="folder">Mappa</string>
+    <string name="set_app">Alkalmazás beállítása</string>
+    <string name="create_folder">Mappa létrehozása</string>
+    <string name="edit_folder">Mappa alkalmazásainak szerkesztése</string>
+    <string name="rename_folder">Mappa átnevezése</string>
+    <string name="remove_folder">Mappa eltávolítása</string>
+    <string name="remove">Eltávolítás</string>
+    <string name="save">Mentés</string>
+    <string name="select_apps_for_folder">Válassz alkalmazásokat a mappához</string>
+    <string name="folder_is_empty">A mappa üres</string>
 </resources><!-- Hungarian -->

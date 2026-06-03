@@ -141,4 +141,14 @@
     <string name="new_year_wish_1">No importa cómo haya ido enero. Todavía tienes el resto del año para hacerlo mejor que nunca.</string>
     <string name="cheers">¡Salud!</string>
     <string name="notification_bar">Barra de notificaciones</string>
+    <string name="folder">Carpeta</string>
+    <string name="set_app">Asignar app</string>
+    <string name="create_folder">Crear carpeta</string>
+    <string name="edit_folder">Editar apps de la carpeta</string>
+    <string name="rename_folder">Renombrar carpeta</string>
+    <string name="remove_folder">Eliminar carpeta</string>
+    <string name="remove">Eliminar</string>
+    <string name="save">Guardar</string>
+    <string name="select_apps_for_folder">Selecciona las apps de la carpeta</string>
+    <string name="folder_is_empty">La carpeta está vacía</string>
 </resources><!-- Spanish -->

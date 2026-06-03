@@ -140,4 +140,14 @@
     <string name="new_year_wish_1">لا يهم كيف مضى شهر يناير. لا يزال لديك بقية العام لتقدم أداءً أفضل من أي وقت مضى.</string>
     <string name="cheers">هتافات!</string>
     <string name="notification_bar">شريط الإشعارات</string>
+    <string name="folder">مجلد</string>
+    <string name="set_app">تعيين تطبيق</string>
+    <string name="create_folder">إنشاء مجلد</string>
+    <string name="edit_folder">تعديل تطبيقات المجلد</string>
+    <string name="rename_folder">إعادة تسمية المجلد</string>
+    <string name="remove_folder">إزالة المجلد</string>
+    <string name="remove">إزالة</string>
+    <string name="save">حفظ</string>
+    <string name="select_apps_for_folder">اختر تطبيقات المجلد</string>
+    <string name="folder_is_empty">المجلد فارغ</string>
 </resources>

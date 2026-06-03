@@ -77,6 +77,26 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
         setHomeAlignment(prefs.homeAlignment)
         initSwipeTouchListener()
         initClickListeners()
+        initSlotActionListener()
+    }
+
+    private fun initSlotActionListener() {
+        parentFragmentManager.setFragmentResultListener(
+            Constants.SLOT_ACTION_RESULT,
+            viewLifecycleOwner
+        ) { _, bundle ->
+            val location = bundle.getInt(Constants.Key.LOCATION)
+            when (bundle.getString(Constants.Key.ACTION)) {
+                Constants.SlotAction.SET_APP ->
+                    showAppList(location, prefs.getAppName(location).isNotEmpty(), includeHiddenApps = true)
+
+                Constants.SlotAction.EDIT_FOLDER ->
+                    showAppList(Constants.FOLDER_FLAG_OFFSET + location, includeHiddenApps = true)
+
+                Constants.SlotAction.RENAME -> viewModel.refreshHome(false)
+                Constants.SlotAction.REMOVE -> viewModel.removeFolder(location)
+            }
+        }
     }
 
     override fun onResume() {
@@ -97,9 +117,10 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
             R.id.tvScreenTime -> openScreenTimeDigitalWellbeing()
 
             else -> {
-                try { // Launch app
+                try { // Launch app or open folder
                     val appLocation = view.tag.toString().toInt()
-                    homeAppClicked(appLocation)
+                    if (prefs.getIsFolder(appLocation)) openFolder(appLocation)
+                    else homeAppClicked(appLocation)
                 } catch (e: Exception) {
                     e.printStackTrace()
                 }
@@ -133,14 +154,14 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
 
     override fun onLongClick(view: View): Boolean {
         when (view.id) {
-            R.id.homeApp1 -> showAppList(Constants.FLAG_SET_HOME_APP_1, prefs.appName1.isNotEmpty(), true)
-            R.id.homeApp2 -> showAppList(Constants.FLAG_SET_HOME_APP_2, prefs.appName2.isNotEmpty(), true)
-            R.id.homeApp3 -> showAppList(Constants.FLAG_SET_HOME_APP_3, prefs.appName3.isNotEmpty(), true)
-            R.id.homeApp4 -> showAppList(Constants.FLAG_SET_HOME_APP_4, prefs.appName4.isNotEmpty(), true)
-            R.id.homeApp5 -> showAppList(Constants.FLAG_SET_HOME_APP_5, prefs.appName5.isNotEmpty(), true)
-            R.id.homeApp6 -> showAppList(Constants.FLAG_SET_HOME_APP_6, prefs.appName6.isNotEmpty(), true)
-            R.id.homeApp7 -> showAppList(Constants.FLAG_SET_HOME_APP_7, prefs.appName7.isNotEmpty(), true)
-            R.id.homeApp8 -> showAppList(Constants.FLAG_SET_HOME_APP_8, prefs.appName8.isNotEmpty(), true)
+            R.id.homeApp1 -> openSlotMenu(1)
+            R.id.homeApp2 -> openSlotMenu(2)
+            R.id.homeApp3 -> openSlotMenu(3)
+            R.id.homeApp4 -> openSlotMenu(4)
+            R.id.homeApp5 -> openSlotMenu(5)
+            R.id.homeApp6 -> openSlotMenu(6)
+            R.id.homeApp7 -> openSlotMenu(7)
+            R.id.homeApp8 -> openSlotMenu(8)
             R.id.clock -> {
                 showAppList(Constants.FLAG_SET_CLOCK_APP)
                 prefs.clockAppPackage = ""
@@ -304,60 +325,48 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
         val homeAppsNum = prefs.homeAppsNum
         if (homeAppsNum == 0) return
 
-        binding.homeApp1.visibility = View.VISIBLE
-        if (!setHomeAppText(binding.homeApp1, prefs.appName1, prefs.appPackage1, prefs.appUser1, prefs.isShortcut1, prefs.shortcutId1)) {
-            prefs.appName1 = ""
-            prefs.appPackage1 = ""
+        val slots = listOf(
+            binding.homeApp1, binding.homeApp2, binding.homeApp3, binding.homeApp4,
+            binding.homeApp5, binding.homeApp6, binding.homeApp7, binding.homeApp8,
+        )
+        for (i in 0 until homeAppsNum) {
+            slots[i].visibility = View.VISIBLE
+            bindHomeSlot(slots[i], i + 1)
         }
-        if (homeAppsNum == 1) return
+    }
 
-        binding.homeApp2.visibility = View.VISIBLE
-        if (!setHomeAppText(binding.homeApp2, prefs.appName2, prefs.appPackage2, prefs.appUser2, prefs.isShortcut2, prefs.shortcutId2)) {
-            prefs.appName2 = ""
-            prefs.appPackage2 = ""
+    private fun bindHomeSlot(textView: TextView, location: Int) {
+        if (prefs.getIsFolder(location)) {
+            if (prefs.getFolderApps(location).isEmpty()) {
+                // Defensive auto-clean (e.g. malformed data) without re-triggering a refresh.
+                prefs.setFolderApps(location, emptyList())
+                prefs.setAppName(location, "")
+                textView.text = ""
+                return
+            }
+            textView.text = prefs.getAppName(location)
+            return
         }
-        if (homeAppsNum == 2) return
+        if (!setHomeAppText(
+                textView,
+                prefs.getAppName(location),
+                prefs.getAppPackage(location),
+                prefs.getAppUser(location),
+                prefs.getIsShortcut(location),
+                prefs.getShortcutId(location),
+            )
+        ) {
+            prefs.setAppName(location, "")
+            prefs.setAppPackage(location, "")
+        }
+    }
 
-        binding.homeApp3.visibility = View.VISIBLE
-        if (!setHomeAppText(binding.homeApp3, prefs.appName3, prefs.appPackage3, prefs.appUser3, prefs.isShortcut3, prefs.shortcutId3)) {
-            prefs.appName3 = ""
-            prefs.appPackage3 = ""
-        }
-        if (homeAppsNum == 3) return
+    private fun openSlotMenu(location: Int) {
+        SlotMenuDialogFragment.newInstance(location).show(parentFragmentManager, "slot_menu")
+    }
 
-        binding.homeApp4.visibility = View.VISIBLE
-        if (!setHomeAppText(binding.homeApp4, prefs.appName4, prefs.appPackage4, prefs.appUser4, prefs.isShortcut4, prefs.shortcutId4)) {
-            prefs.appName4 = ""
-            prefs.appPackage4 = ""
-        }
-        if (homeAppsNum == 4) return
-
-        binding.homeApp5.visibility = View.VISIBLE
-        if (!setHomeAppText(binding.homeApp5, prefs.appName5, prefs.appPackage5, prefs.appUser5, prefs.isShortcut5, prefs.shortcutId5)) {
-            prefs.appName5 = ""
-            prefs.appPackage5 = ""
-        }
-        if (homeAppsNum == 5) return
-
-        binding.homeApp6.visibility = View.VISIBLE
-        if (!setHomeAppText(binding.homeApp6, prefs.appName6, prefs.appPackage6, prefs.appUser6, prefs.isShortcut6, prefs.shortcutId6)) {
-            prefs.appName6 = ""
-            prefs.appPackage6 = ""
-        }
-        if (homeAppsNum == 6) return
-
-        binding.homeApp7.visibility = View.VISIBLE
-        if (!setHomeAppText(binding.homeApp7, prefs.appName7, prefs.appPackage7, prefs.appUser7, prefs.isShortcut7, prefs.shortcutId7)) {
-            prefs.appName7 = ""
-            prefs.appPackage7 = ""
-        }
-        if (homeAppsNum == 7) return
-
-        binding.homeApp8.visibility = View.VISIBLE
-        if (!setHomeAppText(binding.homeApp8, prefs.appName8, prefs.appPackage8, prefs.appUser8, prefs.isShortcut8, prefs.shortcutId8)) {
-            prefs.appName8 = ""
-            prefs.appPackage8 = ""
-        }
+    private fun openFolder(location: Int) {
+        FolderDialogFragment.newInstance(location).show(parentFragmentManager, "folder")
     }
 
     private fun setHomeAppText(

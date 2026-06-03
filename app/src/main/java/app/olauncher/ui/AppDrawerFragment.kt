@@ -19,6 +19,7 @@ import app.olauncher.R
 import app.olauncher.data.AppModel
 import app.olauncher.data.Constants
 import app.olauncher.data.Prefs
+import app.olauncher.data.selectionKey
 import app.olauncher.databinding.FragmentAppDrawerBinding
 import app.olauncher.helper.deletePinnedShortcut
 import app.olauncher.helper.hideKeyboard
@@ -40,6 +41,8 @@ class AppDrawerFragment : Fragment() {
 
     private var flag = Constants.FLAG_LAUNCH_APP
     private var canRename = false
+    private var folderMode = false
+    private var folderLocation = 0
     private var currentAppList: List<AppModel>? = null
     private var currentPrivateSpaceApps: List<AppModel>? = null
     private var currentPrivateSpaceLocked: Boolean = true
@@ -65,6 +68,8 @@ class AppDrawerFragment : Fragment() {
             flag = it.getInt(Constants.Key.FLAG, Constants.FLAG_LAUNCH_APP)
             canRename = it.getBoolean(Constants.Key.RENAME, false)
         }
+        folderMode = flag in Constants.FLAG_SET_FOLDER_APP_1..Constants.FLAG_SET_FOLDER_APP_8
+        if (folderMode) folderLocation = flag - Constants.FOLDER_FLAG_OFFSET
 
         initViews()
         initSearch()
@@ -76,7 +81,11 @@ class AppDrawerFragment : Fragment() {
     private fun initViews() {
         if (flag == Constants.FLAG_HIDDEN_APPS)
             binding.search.queryHint = getString(R.string.hidden_apps)
-        else if (flag in Constants.FLAG_SET_HOME_APP_1..Constants.FLAG_SET_CALENDAR_APP)
+        else if (folderMode) {
+            binding.search.queryHint = getString(R.string.select_apps_for_folder)
+            binding.appRename.visibility = View.GONE
+            binding.tvFolderDone.visibility = View.VISIBLE
+        } else if (flag in Constants.FLAG_SET_HOME_APP_1..Constants.FLAG_SET_CALENDAR_APP)
             binding.search.queryHint = "Please select an app"
         try {
             val searchTextView = binding.search.findViewById<TextView>(R.id.search_src_text)
@@ -89,6 +98,7 @@ class AppDrawerFragment : Fragment() {
     private fun initSearch() {
         binding.search.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean {
+                if (folderMode) return true
                 if (query?.startsWith("!") == true)
                     requireContext().openUrl(Constants.URL_DUCK_SEARCH + query.replace(" ", "%20"))
                 else if (adapter.itemCount == 0)
@@ -224,6 +234,29 @@ class AppDrawerFragment : Fragment() {
         if (requireContext().isEinkDisplay().not())
             binding.recyclerView.layoutAnimation =
                 AnimationUtils.loadLayoutAnimation(requireContext(), R.anim.layout_anim_from_bottom)
+
+        if (folderMode) {
+            adapter.folderMode = true
+            adapter.selectedFolderKeys.clear()
+            adapter.selectedFolderKeys.addAll(prefs.getFolderApps(folderLocation).map { it.selectionKey() })
+            adapter.onSelectionChanged = { updateFolderDoneText() }
+            updateFolderDoneText()
+        }
+    }
+
+    private fun updateFolderDoneText() {
+        binding.tvFolderDone.text =
+            getString(R.string.save) + " (" + adapter.selectedFolderKeys.size + ")"
+    }
+
+    private fun saveFolder() {
+        val keys = adapter.selectedFolderKeys
+        val selected = adapter.appsList.filter { app ->
+            val key = app.selectionKey()
+            key != null && keys.contains(key)
+        }
+        viewModel.saveFolderApps(folderLocation, selected)
+        findNavController().popBackStack()
     }
 
     private fun initObservers() {
@@ -273,6 +306,7 @@ class AppDrawerFragment : Fragment() {
     }
 
     private fun initClickListeners() {
+        binding.tvFolderDone.setOnClickListener { saveFolder() }
         binding.appRename.setOnClickListener {
             val name = binding.search.query.toString().trim()
             if (name.isEmpty()) {

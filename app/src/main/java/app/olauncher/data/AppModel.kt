@@ -43,3 +43,21 @@ sealed class AppModel : Comparable<AppModel> {
         else -> appLabel.compareTo(other.appLabel, true)
     }
 }
+
+/** Stable identity for multi-select (must mirror FolderApp.selectionKey). Null for non-selectable items. */
+fun AppModel.selectionKey(): String? = when (this) {
+    is AppModel.App -> if (appPackage.isEmpty()) null else "app|$appPackage|$activityClassName|$user"
+    is AppModel.PinnedShortcut -> "sc|$shortcutId|$user"
+    is AppModel.PrivateSpaceHeader -> null
+}
+
+/** Convert a selected app into a serializable folder entry. Null for items that can't live in a folder. */
+fun AppModel.toFolderApp(): FolderApp? = when (this) {
+    is AppModel.App -> if (appPackage.isEmpty()) null
+    else FolderApp(appLabel, appPackage, activityClassName, user.toString(), isShortcut = false, shortcutId = "")
+
+    is AppModel.PinnedShortcut ->
+        FolderApp(appLabel, appPackage, activityClassName = null, user.toString(), isShortcut = true, shortcutId = shortcutId)
+
+    is AppModel.PrivateSpaceHeader -> null
+}

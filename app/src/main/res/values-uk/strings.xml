@@ -143,4 +143,14 @@
     <string name="new_year_wish_1">" Неважливо, як пройшов січень. У вас ще є решта року, щоб досягти успіху, як ніколи раніше."</string>
     <string name="cheers">будьмо!</string>
     <string name="notification_bar">Панель сповіщень</string>
+    <string name="folder">Папка</string>
+    <string name="set_app">Вибрати застосунок</string>
+    <string name="create_folder">Створити папку</string>
+    <string name="edit_folder">Змінити застосунки папки</string>
+    <string name="rename_folder">Перейменувати папку</string>
+    <string name="remove_folder">Видалити папку</string>
+    <string name="remove">Видалити</string>
+    <string name="save">Зберегти</string>
+    <string name="select_apps_for_folder">Виберіть застосунки для папки</string>
+    <string name="folder_is_empty">Папка порожня</string>
 </resources><!-- Ukrainian -->

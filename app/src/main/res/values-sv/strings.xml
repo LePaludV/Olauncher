@@ -141,4 +141,14 @@
     <string name="new_year_wish_1">Det spelar ingen roll hur januari gick. Du har fortfarande resten av året på dig att göra bättre ifrån dig än någonsin.</string>
     <string name="cheers">Skål!</string>
     <string name="notification_bar">Aviseringsfält</string>
+    <string name="folder">Mapp</string>
+    <string name="set_app">Ange app</string>
+    <string name="create_folder">Skapa mapp</string>
+    <string name="edit_folder">Redigera mappens appar</string>
+    <string name="rename_folder">Byt namn på mapp</string>
+    <string name="remove_folder">Ta bort mapp</string>
+    <string name="remove">Ta bort</string>
+    <string name="save">Spara</string>
+    <string name="select_apps_for_folder">Välj appar för mappen</string>
+    <string name="folder_is_empty">Mappen är tom</string>
 </resources><!-- Swedish -->

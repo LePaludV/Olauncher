@@ -20,6 +20,7 @@ import androidx.work.WorkManager
 import app.olauncher.data.AppModel
 import app.olauncher.data.Constants
 import app.olauncher.data.Prefs
+import app.olauncher.data.toFolderApp
 import app.olauncher.helper.SingleLiveEvent
 import app.olauncher.helper.WallpaperWorker
 import app.olauncher.helper.formattedTimeSpent
@@ -98,6 +99,28 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             Constants.FLAG_SET_CALENDAR_APP -> saveCalendarApp(appModel)
             Constants.FLAG_SET_SCREEN_TIME_APP -> saveScreenTimeApp(appModel)
         }
+    }
+
+    /** Save the multi-selected apps as the folder at [location] (empty selection removes the folder). */
+    fun saveFolderApps(location: Int, apps: List<AppModel>) {
+        val folderApps = apps.mapNotNull { it.toFolderApp() }
+        if (folderApps.isEmpty()) {
+            removeFolder(location)
+            return
+        }
+        prefs.setFolderApps(location, folderApps)
+        // Switching app -> folder: clear the single-app fields, keep/seed the folder name.
+        prefs.setAppPackage(location, "")
+        if (prefs.getAppName(location).isBlank())
+            prefs.setAppName(location, appContext.getString(R.string.folder))
+        refreshHome(false)
+    }
+
+    fun removeFolder(location: Int) {
+        prefs.setFolderApps(location, emptyList())
+        prefs.setAppName(location, "")
+        prefs.setAppPackage(location, "")
+        refreshHome(false)
     }
 
     private fun launchShortcut(appModel: AppModel.PinnedShortcut) {
@@ -266,6 +289,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 }
             }
         }
+        // Switching folder -> single app: drop any folder stored at this slot.
+        prefs.setFolderApps(position, emptyList())
         refreshHome(false)
     }
 
