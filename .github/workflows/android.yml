@@ -1,5 +1,8 @@
 name: Android
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -16,9 +19,18 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
       - name: Install Android SDK
-        run: sdkmanager "platforms;android-36" "build-tools;35.0.0"
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;35.0.0'
       - name: Build, test and lint
         run: ./gradlew assembleDebug testDebugUnitTest lintDebug --continue
+      # The isolated emulator build reuses the same APK output path.
+      - name: Keep the installable debug APK
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/master')
+        run: cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/Olauncher-debug.apk"
+      - name: Build release for version tags
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        run: ./gradlew assembleRelease
       - name: Enable emulator acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -30,8 +42,76 @@ jobs:
           arch: x86_64
           disable-animations: true
           script: ./gradlew -PisolatedTest connectedDebugAndroidTest
+      - name: Upload debug APK
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/master')
+        uses: actions/upload-artifact@v4
+        with:
+          name: Olauncher-debug-${{ github.sha }}
+          path: ${{ runner.temp }}/Olauncher-debug.apk
+          if-no-files-found: error
+          retention-days: 7
+      - name: Transfer unsigned APK to the signing job
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-release
+          path: app/build/outputs/apk/release/app-release-unsigned.apk
+          if-no-files-found: error
+          retention-days: 1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: android-reports
           path: app/build/reports/
+          retention-days: 7
+
+  release:
+    needs: verify
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: unsigned-release
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install signing tools
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'build-tools;35.0.0'
+      - name: Sign and verify APK
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for key in KEYSTORE_BASE64 STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [[ -z "${!key:-}" ]]; then
+              echo "::error::Missing GitHub Actions secret ANDROID_$key"
+              exit 1
+            fi
+          done
+          umask 077
+          keystore=$(mktemp "$RUNNER_TEMP/olauncher.XXXXXXXX")
+          trap 'rm -f "$keystore"' EXIT
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$keystore"
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          "$tools/zipalign" -f 4 app-release-unsigned.apk aligned.apk
+          "$tools/apksigner" sign --ks "$keystore" --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass env:STORE_PASSWORD --key-pass env:KEY_PASSWORD \
+            --out Olauncher.apk aligned.apk
+          "$tools/apksigner" verify --verbose Olauncher.apk
+      - name: Publish signed APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" Olauncher.apk --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --title "Olauncher $GITHUB_REF_NAME" --generate-notes

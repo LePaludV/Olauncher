@@ -29,6 +29,27 @@ Sur un émulateur déverrouillé, exécuter les tests instrumentés avec un iden
 
 Les rapports sont disponibles dans `app/build/reports/`. GitHub Actions exécute ces contrôles sur les push et les pull requests.
 
+## Télécharger un APK depuis GitHub Actions
+
+Après un push sur `master`, ouvrir **Actions → Android**, sélectionner une exécution réussie et télécharger l’archive **Olauncher-debug-…** dans **Artifacts**. Décompresser le fichier avant d’installer `Olauncher-debug.apk`. Pour lancer une compilation manuelle, choisir **Run workflow** et la branche à tester.
+
+Les APK Debug et les rapports sont conservés sept jours. Les autres branches et les pull requests exécutent les contrôles et fournissent les rapports. La clé Debug peut changer entre deux exécutions. Pour des mises à jour sans désinstallation, installer la version Release dès le départ.
+
+## Publier une version signée
+
+Dans **Settings → Secrets and variables → Actions**, créer les quatre secrets de dépôt suivants. Utiliser la clé de signature existante si une version a déjà été distribuée. Pour une première publication, Android Studio permet de créer un keystore dans **Build → Generate Signed Bundle / APK → APK → Create new**.
+
+| Secret | Valeur |
+| --- | --- |
+| `ANDROID_KEYSTORE_BASE64` | Fichier de signature encodé en Base64 sur une ligne |
+| `ANDROID_KEYSTORE_PASSWORD` | Mot de passe du keystore |
+| `ANDROID_KEY_ALIAS` | Alias de la clé |
+| `ANDROID_KEY_PASSWORD` | Mot de passe de la clé |
+
+Sur macOS, la commande `base64 -i /chemin/vers/release.jks | pbcopy` copie la valeur à coller dans le premier secret. Conserver une sauvegarde privée du keystore et de ses mots de passe hors du dépôt. Réserver la création des tags `v*` aux mainteneurs de confiance.
+
+Avant chaque publication, incrémenter `versionCode` et actualiser `versionName` dans `app/build.gradle`. Pousser un nouveau tag commençant par `v` sur la révision voulue. Le workflow teste le projet, signe l’APK et vérifie sa signature avant de publier `Olauncher.apk` dans **Releases**. L’APK intermédiaire non signé expire après un jour. Le fichier publié dans **Releases** reste disponible. Un lancement manuel produit uniquement un APK Debug.
+
 ## Projet original
 
 Les liens de distribution ci-dessous concernent la version officielle d’Olauncher. Le fork reste sous [licence GPLv3](LICENSE).
