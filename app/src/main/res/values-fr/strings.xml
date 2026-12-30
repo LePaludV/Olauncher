@@ -145,4 +145,15 @@
     <string name="unable_to_open_shortcut">Impossible d\'ouvrir le raccourci</string>
     <string name="unable_to_open_app_info">Impossible d\'ouvrir les informations sur l\'application</string>
     <string name="bold_font">Police en gras</string>
+    <string name="folder">Dossier</string>
+    <string name="set_app">Définir une app</string>
+    <string name="create_folder">Créer un dossier</string>
+    <string name="edit_folder">Modifier les apps</string>
+    <string name="rename_folder">Renommer le dossier</string>
+    <string name="remove_folder">Supprimer le dossier</string>
+    <string name="save">Enregistrer</string>
+    <string name="select_apps_for_folder">Sélectionner les apps du dossier</string>
+    <string name="wallpaper">Fond d’écran</string>
+    <string name="keep_current">Conserver le fond actuel</string>
+    <string name="theme_wallpaper_message">Garder le fond d’écran actuel ou choisir un fond uni assorti au nouveau thème ?</string>
 </resources><!-- French -->

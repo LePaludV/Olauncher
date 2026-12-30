@@ -18,6 +18,7 @@ import androidx.recyclerview.widget.RecyclerView
 import app.olauncher.R
 import app.olauncher.data.AppModel
 import app.olauncher.data.Constants
+import app.olauncher.data.selectionKey
 import app.olauncher.databinding.AdapterAppDrawerBinding
 import app.olauncher.databinding.AdapterPrivateSpaceHeaderBinding
 import app.olauncher.helper.appLabelMatches
@@ -69,6 +70,18 @@ class AppDrawerAdapter(
     var appsList: MutableList<AppModel> = mutableListOf()
     var appFilteredList: MutableList<AppModel> = mutableListOf()
 
+    // Folder multi-select mode: tapping an app toggles its membership instead of launching/selecting.
+    var folderMode: Boolean = false
+    val selectedFolderKeys: MutableSet<String> = mutableSetOf()
+    var onSelectionChanged: (() -> Unit)? = null
+
+    private fun toggleSelection(appModel: AppModel, position: Int) {
+        val key = appModel.selectionKey() ?: return
+        if (!selectedFolderKeys.add(key)) selectedFolderKeys.remove(key)
+        if (position != RecyclerView.NO_POSITION) notifyItemChanged(position)
+        onSelectionChanged?.invoke()
+    }
+
     override fun getItemViewType(position: Int): Int {
         return when (appFilteredList.getOrNull(position)) {
             is AppModel.PrivateSpaceHeader -> VIEW_TYPE_PRIVATE_HEADER
@@ -118,7 +131,10 @@ class AppDrawerAdapter(
                     appDeleteListener,
                     appInfoListener,
                     appHideListener,
-                    appRenameListener
+                    appRenameListener,
+                    folderMode,
+                    selectedFolderKeys,
+                    onFolderToggle = { am, pos -> toggleSelection(am, pos) }
                 )
             }
         } catch (e: Exception) {
@@ -229,6 +245,9 @@ class AppDrawerAdapter(
             appInfoListener: (AppModel) -> Unit,
             appHideListener: (AppModel, Int) -> Unit,
             appRenameListener: (AppModel, String) -> Unit,
+            folderMode: Boolean = false,
+            selectedFolderKeys: Set<String> = emptySet(),
+            onFolderToggle: (AppModel, Int) -> Unit = { _, _ -> },
         ) = with(binding) {
             appHideLayout.visibility = View.GONE
             renameLayout.visibility = View.GONE
@@ -241,6 +260,21 @@ class AppDrawerAdapter(
             }
             appTitle.gravity = appLabelGravity
             otherProfileIndicator.isVisible = appModel.user != myUserHandle
+
+            if (folderMode) {
+                val key = appModel.selectionKey()
+                val selected = key != null && selectedFolderKeys.contains(key)
+                appTitle.text = buildString {
+                    if (selected) append("✓ ")
+                    append(appModel.appLabel)
+                }
+                appTitle.setOnClickListener {
+                    if (appModel.appPackage.isNotEmpty() && appModel.selectionKey() != null)
+                        onFolderToggle(appModel, bindingAdapterPosition)
+                }
+                appTitle.setOnLongClickListener { true }
+                return@with
+            }
 
             appTitle.setOnClickListener { clickListener(appModel) }
 

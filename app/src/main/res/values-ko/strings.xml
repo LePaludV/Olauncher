@@ -139,4 +139,15 @@
     <string name="shortcut_not_found">바로가기를 찾을 수 없습니다</string>
     <string name="unable_to_open_shortcut">바로가기를 열 수 없습니다</string>
     <string name="bold_font">굵은 글꼴</string>
+    <string name="folder">폴더</string>
+    <string name="set_app">앱 지정</string>
+    <string name="create_folder">폴더 만들기</string>
+    <string name="edit_folder">앱 편집</string>
+    <string name="rename_folder">폴더 이름 변경</string>
+    <string name="remove_folder">폴더 삭제</string>
+    <string name="save">저장</string>
+    <string name="select_apps_for_folder">폴더에 추가할 앱 선택</string>
+    <string name="wallpaper">배경화면</string>
+    <string name="keep_current">현재 배경 유지</string>
+    <string name="theme_wallpaper_message">현재 배경화면을 유지할까요, 아니면 새 테마에 어울리는 단색 배경으로 바꿀까요?</string>
 </resources>

@@ -23,7 +23,8 @@ private const val DIM_WITH_BLUR = 0.3f
  */
 class WindowBlur(private val window: Window) {
 
-    private val supported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !window.context.isEinkDisplay()
+    @get:androidx.annotation.ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)
+    private val supported get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !window.context.isEinkDisplay()
     private val duration = window.context.resources.getInteger(R.integer.dialog_anim_duration).toLong()
     private val radius = window.context.resources.getDimensionPixelSize(R.dimen.dialog_blur_behind_radius)
     private val dimWithoutBlur = window.attributes.dimAmount

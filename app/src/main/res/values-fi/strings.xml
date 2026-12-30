@@ -147,4 +147,15 @@
     <string name="shortcut_not_found">Pikakuvaketta ei löytynyt</string>
     <string name="unable_to_open_shortcut">Pikakuvaketta ei voida avata</string>
     <string name="bold_font">Lihavoitu fontti</string>
+    <string name="folder">Kansio</string>
+    <string name="set_app">Valitse sovellus</string>
+    <string name="create_folder">Luo kansio</string>
+    <string name="edit_folder">Muokkaa sovelluksia</string>
+    <string name="rename_folder">Nimeä kansio uudelleen</string>
+    <string name="remove_folder">Poista kansio</string>
+    <string name="save">Tallenna</string>
+    <string name="select_apps_for_folder">Valitse kansion sovellukset</string>
+    <string name="wallpaper">Taustakuva</string>
+    <string name="keep_current">Säilytä nykyinen</string>
+    <string name="theme_wallpaper_message">Säilytetäänkö nykyinen taustakuva vai vaihdetaanko uuteen teemaan sopivaan yksiväriseen taustaan?</string>
 </resources>

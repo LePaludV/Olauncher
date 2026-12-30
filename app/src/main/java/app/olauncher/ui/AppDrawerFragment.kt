@@ -23,6 +23,9 @@ import app.olauncher.R
 import app.olauncher.data.AppModel
 import app.olauncher.data.Constants
 import app.olauncher.data.Prefs
+import app.olauncher.data.selectionKey
+import app.olauncher.data.mergeFolderSelection
+import app.olauncher.data.toFolderApp
 import app.olauncher.databinding.FragmentAppDrawerBinding
 import app.olauncher.helper.deletePinnedShortcut
 import app.olauncher.helper.hideKeyboard
@@ -45,7 +48,8 @@ class AppDrawerFragment : BaseFragment() {
     private var cachedIsCjkKeyboard: Boolean? = null
 
     private var flag = Constants.FLAG_LAUNCH_APP
-    private var canRename = false
+    private var folderMode = false
+    private var folderLocation = 0
     private var currentAppList: List<AppModel>? = null
     private var currentPrivateSpaceApps: List<AppModel>? = null
     private var currentPrivateSpaceLocked: Boolean = true
@@ -69,12 +73,13 @@ class AppDrawerFragment : BaseFragment() {
         prefs = Prefs(requireContext())
         arguments?.let {
             flag = it.getInt(Constants.Key.FLAG, Constants.FLAG_LAUNCH_APP)
-            canRename = it.getBoolean(Constants.Key.RENAME, false)
         }
+        folderMode = flag in Constants.FLAG_SET_FOLDER_APP_1..Constants.FLAG_SET_FOLDER_APP_8
+        if (folderMode) folderLocation = flag - Constants.FOLDER_FLAG_OFFSET
 
         initViews()
         initSearch()
-        initAdapter()
+        initAdapter(savedInstanceState)
         initObservers()
         initClickListeners()
     }
@@ -82,7 +87,10 @@ class AppDrawerFragment : BaseFragment() {
     private fun initViews() {
         if (flag == Constants.FLAG_HIDDEN_APPS)
             binding.search.queryHint = getString(R.string.hidden_apps)
-        else if (flag in Constants.FLAG_SET_HOME_APP_1..Constants.FLAG_SET_CALENDAR_APP)
+        else if (folderMode) {
+            binding.search.queryHint = getString(R.string.select_apps_for_folder)
+            binding.tvFolderDone.visibility = View.VISIBLE
+        } else if (flag in Constants.FLAG_SET_HOME_APP_1..Constants.FLAG_SET_CALENDAR_APP)
             binding.search.queryHint = "Please select an app"
         try {
             searchTextView = binding.search.findViewById(R.id.search_src_text)
@@ -95,6 +103,7 @@ class AppDrawerFragment : BaseFragment() {
     private fun initSearch() {
         binding.search.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean {
+                if (folderMode) return true
                 if (query?.startsWith("!") == true)
                     requireContext().openUrl(Constants.URL_DUCK_SEARCH + query.replace(" ", "%20"))
                 else if (adapter.itemCount == 0)
@@ -108,8 +117,6 @@ class AppDrawerFragment : BaseFragment() {
                 try {
                     adapter.allowAutoLaunch = !isSearchComposing()
                     adapter.filter.filter(newText)
-                    binding.appRename.visibility =
-                        if (canRename && newText.isNotBlank()) View.VISIBLE else View.GONE
                     return true
                 } catch (e: Exception) {
                     e.printStackTrace()
@@ -146,7 +153,13 @@ class AppDrawerFragment : BaseFragment() {
         return result
     }
 
-    private fun initAdapter() {
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        if (folderMode && ::adapter.isInitialized)
+            outState.putStringArrayList("folderSelection", ArrayList(adapter.selectedFolderKeys))
+    }
+
+    private fun initAdapter(savedInstanceState: Bundle?) {
         adapter = AppDrawerAdapter(
             flag,
             prefs.appLabelAlignment,
@@ -259,6 +272,38 @@ class AppDrawerFragment : BaseFragment() {
         else if (requireContext().isSystemAnimationsDisabled().not())
             binding.recyclerView.layoutAnimation =
                 AnimationUtils.loadLayoutAnimation(requireContext(), R.anim.layout_anim_from_bottom)
+
+        if (folderMode) {
+            adapter.folderMode = true
+            adapter.selectedFolderKeys.clear()
+            adapter.selectedFolderKeys.addAll(
+                savedInstanceState?.getStringArrayList("folderSelection")
+                    ?: prefs.getFolderApps(folderLocation).map { it.selectionKey() }
+            )
+            adapter.onSelectionChanged = { updateFolderDoneText() }
+            updateFolderDoneText()
+        }
+    }
+
+    private fun updateFolderDoneText() {
+        binding.tvFolderDone.isEnabled = adapter.selectedFolderKeys.isNotEmpty() || prefs.getIsFolder(folderLocation)
+        binding.tvFolderDone.alpha = if (binding.tvFolderDone.isEnabled) 1f else 0.5f
+        binding.tvFolderDone.text =
+            getString(R.string.save) + " (" + adapter.selectedFolderKeys.size + ")"
+    }
+
+    private fun saveFolder() {
+        val selected = mergeFolderSelection(
+            prefs.getFolderApps(folderLocation),
+            adapter.appsList.mapNotNull { it.toFolderApp() },
+            adapter.selectedFolderKeys,
+        )
+        if (selected.size != adapter.selectedFolderKeys.size) {
+            requireContext().showToast(R.string.app_not_found)
+            return
+        }
+        viewModel.saveFolderApps(folderLocation, selected)
+        closeDrawer()
     }
 
     private fun initObservers() {
@@ -308,26 +353,7 @@ class AppDrawerFragment : BaseFragment() {
     }
 
     private fun initClickListeners() {
-        binding.appRename.setOnClickListener {
-            val name = binding.search.query.toString().trim()
-            if (name.isEmpty()) {
-                requireContext().showToast(getString(R.string.type_a_new_app_name_first))
-                binding.search.showKeyboard()
-                return@setOnClickListener
-            }
-
-            when (flag) {
-                Constants.FLAG_SET_HOME_APP_1 -> prefs.appName1 = name
-                Constants.FLAG_SET_HOME_APP_2 -> prefs.appName2 = name
-                Constants.FLAG_SET_HOME_APP_3 -> prefs.appName3 = name
-                Constants.FLAG_SET_HOME_APP_4 -> prefs.appName4 = name
-                Constants.FLAG_SET_HOME_APP_5 -> prefs.appName5 = name
-                Constants.FLAG_SET_HOME_APP_6 -> prefs.appName6 = name
-                Constants.FLAG_SET_HOME_APP_7 -> prefs.appName7 = name
-                Constants.FLAG_SET_HOME_APP_8 -> prefs.appName8 = name
-            }
-            closeDrawer()
-        }
+        binding.tvFolderDone.setOnClickListener { saveFolder() }
     }
 
     private fun getRecyclerViewOnScrollListener(): RecyclerView.OnScrollListener {

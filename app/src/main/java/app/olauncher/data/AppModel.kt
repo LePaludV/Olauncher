@@ -46,3 +46,16 @@ sealed class AppModel : Comparable<AppModel> {
         else -> appLabel.compareTo(other.appLabel, true)
     }
 }
+
+fun AppModel.selectionKey(): String? = toFolderApp()?.selectionKey()
+
+/** Convert a selected app into a serializable folder entry. Null for items that can't live in a folder. */
+fun AppModel.toFolderApp(): FolderApp? = when (this) {
+    is AppModel.App -> if (appPackage.isEmpty()) null
+    else FolderApp(appLabel, appPackage, activityClassName, user.toString(), isShortcut = false, shortcutId = "")
+
+    is AppModel.PinnedShortcut ->
+        FolderApp(appLabel, appPackage, activityClassName = null, user.toString(), isShortcut = true, shortcutId = shortcutId)
+
+    is AppModel.PrivateSpaceHeader -> null
+}

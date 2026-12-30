@@ -148,4 +148,12 @@
     <string name="invalid_shortcut">میان‌بر نامعتبر</string>
     <string name="shortcut_not_found">میان‌بر یافت نشد</string>
     <string name="unable_to_open_shortcut">باز کردن میان‌بر امکان‌پذیر نیست</string>
+    <string name="folder">پوشه</string>
+    <string name="set_app">انتخاب برنامه</string>
+    <string name="create_folder">ایجاد پوشه</string>
+    <string name="edit_folder">ویرایش برنامه‌ها</string>
+    <string name="rename_folder">تغییر نام پوشه</string>
+    <string name="remove_folder">حذف پوشه</string>
+    <string name="save">ذخیره</string>
+    <string name="select_apps_for_folder">برنامه‌های پوشه را انتخاب کنید</string>
 </resources>

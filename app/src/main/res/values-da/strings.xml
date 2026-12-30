@@ -147,4 +147,15 @@
     <string name="shortcut_not_found">Genvej ikke fundet</string>
     <string name="unable_to_open_shortcut">Kan ikke åbne genvej</string>
     <string name="bold_font">Fed skrift</string>
+    <string name="folder">Mappe</string>
+    <string name="set_app">Vælg app</string>
+    <string name="create_folder">Opret mappe</string>
+    <string name="edit_folder">Rediger apps</string>
+    <string name="rename_folder">Omdøb mappe</string>
+    <string name="remove_folder">Fjern mappe</string>
+    <string name="save">Gem</string>
+    <string name="select_apps_for_folder">Vælg apps til mappen</string>
+    <string name="wallpaper">Baggrundsbillede</string>
+    <string name="keep_current">Behold nuværende</string>
+    <string name="theme_wallpaper_message">Vil du beholde dit baggrundsbillede eller skifte til en ensfarvet baggrund, der passer til det nye tema?</string>
 </resources>

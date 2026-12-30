@@ -4,11 +4,9 @@ import android.app.Activity
 import android.app.AppOpsManager
 import android.app.SearchManager
 import android.app.role.RoleManager
-import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.LauncherApps
-import android.content.pm.PackageManager
 import android.content.res.Resources
 import android.net.Uri
 import android.os.Build
@@ -66,39 +64,20 @@ fun Activity.showLauncherSelector(requestCode: Int) {
         val intent = roleManager.createRequestRoleIntent(RoleManager.ROLE_HOME)
         startActivityForResult(intent, requestCode)
     } else
-        resetDefaultLauncher()
+        openHomeSettings()
 }
 
-fun Context.resetDefaultLauncher() {
+fun Context.openHomeSettings() {
     try {
-        val componentName = ComponentName(this, FakeHomeActivity::class.java)
-        packageManager.setComponentEnabledSetting(
-            componentName,
-            PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
-            PackageManager.DONT_KILL_APP
-        )
-        val selector = Intent(Intent.ACTION_MAIN)
-        selector.addCategory(Intent.CATEGORY_HOME)
-        startActivity(selector)
-        packageManager.setComponentEnabledSetting(
-            componentName,
-            PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
-            PackageManager.DONT_KILL_APP
-        )
-    } catch (e: Exception) {
-        e.printStackTrace()
+        startActivity(Intent(Settings.ACTION_HOME_SETTINGS))
+    } catch (_: android.content.ActivityNotFoundException) {
+        startActivity(Intent(Settings.ACTION_SETTINGS))
     }
 }
 
 fun Context.isDefaultLauncher(): Boolean {
     val launcherPackageName = getDefaultLauncherPackage(this)
     return BuildConfig.APPLICATION_ID == launcherPackageName
-}
-
-fun Context.resetLauncherViaFakeActivity() {
-    resetDefaultLauncher()
-    if (getDefaultLauncherPackage(this).contains("."))
-        startActivity(Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS))
 }
 
 fun Context.openSearch(query: String? = null) {

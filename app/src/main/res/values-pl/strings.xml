@@ -146,4 +146,15 @@
     <string name="unable_to_open_shortcut">Nie można otworzyć skrótu</string>
     <string name="unable_to_open_app_info">Nie można otworzyć informacji o aplikacji</string>
     <string name="bold_font">Pogrubiona czcionka</string>
+    <string name="folder">Folder</string>
+    <string name="set_app">Ustaw aplikację</string>
+    <string name="create_folder">Utwórz folder</string>
+    <string name="edit_folder">Edytuj aplikacje w folderze</string>
+    <string name="rename_folder">Zmień nazwę folderu</string>
+    <string name="remove_folder">Usuń folder</string>
+    <string name="save">Zapisz</string>
+    <string name="select_apps_for_folder">Wybierz aplikacje do folderu</string>
+    <string name="wallpaper">Tapeta</string>
+    <string name="keep_current">Zachowaj obecną</string>
+    <string name="theme_wallpaper_message">Zachować obecną tapetę czy zmienić ją na jednolite tło pasujące do nowego motywu?</string>
 </resources><!-- Polish -->

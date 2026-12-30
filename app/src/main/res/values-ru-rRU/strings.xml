@@ -146,4 +146,12 @@
     <string name="unable_to_open_shortcut">Не удалось открыть ярлык</string>
     <string name="unable_to_open_app_info">Не удалось открыть информацию о приложении</string>
     <string name="bold_font">Жирный шрифт</string>
+    <string name="folder">Папка</string>
+    <string name="set_app">Выбрать приложение</string>
+    <string name="create_folder">Создать папку</string>
+    <string name="edit_folder">Изменить приложения папки</string>
+    <string name="rename_folder">Переименовать папку</string>
+    <string name="remove_folder">Удалить папку</string>
+    <string name="save">Сохранить</string>
+    <string name="select_apps_for_folder">Выберите приложения для папки</string>
 </resources><!-- Russian -->

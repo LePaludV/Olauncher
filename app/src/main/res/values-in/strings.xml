@@ -145,4 +145,15 @@
     <string name="unable_to_open_shortcut">Tidak dapat membuka pintasan</string>
     <string name="unable_to_open_app_info">Tidak dapat membuka info aplikasi</string>
     <string name="bold_font">Font tebal</string>
+    <string name="folder">Folder</string>
+    <string name="set_app">Atur aplikasi</string>
+    <string name="create_folder">Buat folder</string>
+    <string name="edit_folder">Edit aplikasi folder</string>
+    <string name="rename_folder">Ganti nama folder</string>
+    <string name="remove_folder">Hapus folder</string>
+    <string name="save">Simpan</string>
+    <string name="select_apps_for_folder">Pilih aplikasi untuk folder</string>
+    <string name="wallpaper">Wallpaper</string>
+    <string name="keep_current">Pertahankan</string>
+    <string name="theme_wallpaper_message">Pertahankan wallpaper saat ini atau ganti dengan warna polos yang cocok dengan tema baru?</string>
 </resources><!-- Indonesian -->

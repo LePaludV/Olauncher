@@ -38,7 +38,7 @@ import app.olauncher.helper.isSystemAnimationsDisabled
 import app.olauncher.helper.isTablet
 import app.olauncher.helper.openUrl
 import app.olauncher.helper.rateApp
-import app.olauncher.helper.resetLauncherViaFakeActivity
+import app.olauncher.helper.openHomeSettings
 import app.olauncher.helper.setPlainWallpaper
 import app.olauncher.helper.shareApp
 import app.olauncher.helper.showLauncherSelector
@@ -168,7 +168,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStop() {
         isResumed = false
-        backToHomeScreen()
+        if (!isChangingConfigurations) backToHomeScreen()
         super.onStop()
     }
 
@@ -202,7 +202,7 @@ class MainActivity : AppCompatActivity() {
         }
         viewModel.resetLauncherLiveData.observe(this) {
             if (isDefaultLauncher() || Build.VERSION.SDK_INT < Build.VERSION_CODES.Q)
-                resetLauncherViaFakeActivity()
+                openHomeSettings()
             else
                 showLauncherSelector(Constants.REQUEST_CODE_LAUNCHER_SELECTOR)
         }
@@ -411,7 +411,7 @@ class MainActivity : AppCompatActivity() {
 
             Constants.REQUEST_CODE_LAUNCHER_SELECTOR -> {
                 if (resultCode == Activity.RESULT_OK)
-                    resetLauncherViaFakeActivity()
+                    viewModel.isOlauncherDefault()
             }
         }
     }

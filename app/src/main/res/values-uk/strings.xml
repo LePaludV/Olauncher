@@ -146,4 +146,15 @@
     <string name="unable_to_open_shortcut">Не вдалося відкрити ярлик</string>
     <string name="unable_to_open_app_info">Неможливо відкрити інформацію про додаток</string>
     <string name="bold_font">Жирний шрифт</string>
+    <string name="folder">Папка</string>
+    <string name="set_app">Вибрати застосунок</string>
+    <string name="create_folder">Створити папку</string>
+    <string name="edit_folder">Змінити застосунки папки</string>
+    <string name="rename_folder">Перейменувати папку</string>
+    <string name="remove_folder">Видалити папку</string>
+    <string name="save">Зберегти</string>
+    <string name="select_apps_for_folder">Виберіть застосунки для папки</string>
+    <string name="wallpaper">Шпалери</string>
+    <string name="keep_current">Залишити поточні</string>
+    <string name="theme_wallpaper_message">Залишити поточні шпалери чи змінити їх на однотонні під колір нової теми?</string>
 </resources><!-- Ukrainian -->

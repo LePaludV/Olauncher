@@ -147,4 +147,15 @@
     <string name="shortcut_not_found">Không tìm thấy lối tắt</string>
     <string name="unable_to_open_shortcut">Không thể mở lối tắt</string>
     <string name="bold_font">Phông chữ đậm</string>
+    <string name="folder">Thư mục</string>
+    <string name="set_app">Chọn ứng dụng</string>
+    <string name="create_folder">Tạo thư mục</string>
+    <string name="edit_folder">Sửa ứng dụng</string>
+    <string name="rename_folder">Đổi tên thư mục</string>
+    <string name="remove_folder">Xóa thư mục</string>
+    <string name="save">Lưu</string>
+    <string name="select_apps_for_folder">Chọn ứng dụng cho thư mục</string>
+    <string name="wallpaper">Hình nền</string>
+    <string name="keep_current">Giữ hình nền hiện tại</string>
+    <string name="theme_wallpaper_message">Bạn muốn giữ hình nền hiện tại hay đổi sang hình nền đơn sắc phù hợp với chủ đề mới?</string>
 </resources>

@@ -147,4 +147,15 @@
     <string name="shortcut_not_found">ไม่พบทางลัด</string>
     <string name="unable_to_open_shortcut">ไม่สามารถเปิดทางลัดได้</string>
     <string name="bold_font">ตัวหนา</string>
+    <string name="folder">โฟลเดอร์</string>
+    <string name="set_app">เลือกแอป</string>
+    <string name="create_folder">สร้างโฟลเดอร์</string>
+    <string name="edit_folder">แก้ไขแอป</string>
+    <string name="rename_folder">เปลี่ยนชื่อโฟลเดอร์</string>
+    <string name="remove_folder">ลบโฟลเดอร์</string>
+    <string name="save">บันทึก</string>
+    <string name="select_apps_for_folder">เลือกแอปสำหรับโฟลเดอร์</string>
+    <string name="wallpaper">วอลเปเปอร์</string>
+    <string name="keep_current">ใช้ภาพเดิม</string>
+    <string name="theme_wallpaper_message">ต้องการใช้วอลเปเปอร์เดิมหรือเปลี่ยนเป็นพื้นสีเดียวที่เข้ากับธีมใหม่</string>
 </resources>

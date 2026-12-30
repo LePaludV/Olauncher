@@ -145,4 +145,12 @@
     <string name="unable_to_open_shortcut">No se puede abrir el acceso directo</string>
     <string name="unable_to_open_app_info">No se ha podido abrir la información de la aplicación</string>
     <string name="bold_font">Fuente en negrita</string>
+    <string name="folder">Carpeta</string>
+    <string name="set_app">Asignar app</string>
+    <string name="create_folder">Crear carpeta</string>
+    <string name="edit_folder">Editar apps de la carpeta</string>
+    <string name="rename_folder">Renombrar carpeta</string>
+    <string name="remove_folder">Eliminar carpeta</string>
+    <string name="save">Guardar</string>
+    <string name="select_apps_for_folder">Selecciona las apps de la carpeta</string>
 </resources><!-- Spanish -->

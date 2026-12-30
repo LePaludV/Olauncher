@@ -147,4 +147,12 @@
     <string name="unable_to_open_shortcut">Não é possível abrir o atalho</string>
     <string name="unable_to_open_app_info">Não é possível abrir as informações do aplicativo</string>
     <string name="bold_font">Fonte em negrito</string>
+    <string name="folder">Pasta</string>
+    <string name="set_app">Definir app</string>
+    <string name="create_folder">Criar pasta</string>
+    <string name="edit_folder">Editar apps da pasta</string>
+    <string name="rename_folder">Renomear pasta</string>
+    <string name="remove_folder">Remover pasta</string>
+    <string name="save">Salvar</string>
+    <string name="select_apps_for_folder">Selecione os apps da pasta</string>
 </resources><!-- Portuguese -->

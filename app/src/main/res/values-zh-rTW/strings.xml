@@ -139,4 +139,12 @@
     <string name="invalid_shortcut">無效的捷徑</string>
     <string name="shortcut_not_found">找不到捷徑</string>
     <string name="unable_to_open_shortcut">無法開啟捷徑</string>
+    <string name="folder">資料夾</string>
+    <string name="set_app">設定應用程式</string>
+    <string name="create_folder">建立資料夾</string>
+    <string name="edit_folder">編輯應用程式</string>
+    <string name="rename_folder">重新命名資料夾</string>
+    <string name="remove_folder">移除資料夾</string>
+    <string name="save">儲存</string>
+    <string name="select_apps_for_folder">選取資料夾中的應用程式</string>
 </resources><!-- Chinese (Taiwan) -->

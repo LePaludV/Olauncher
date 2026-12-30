@@ -147,4 +147,15 @@
     <string name="shortcut_not_found">Η συντόμευση δεν βρέθηκε</string>
     <string name="unable_to_open_shortcut">Αδύνατο το άνοιγμα της συντόμευσης</string>
     <string name="bold_font">Έντονη γραμματοσειρά</string>
+    <string name="folder">Φάκελος</string>
+    <string name="set_app">Ορισμός εφαρμογής</string>
+    <string name="create_folder">Δημιουργία φακέλου</string>
+    <string name="edit_folder">Επεξεργασία εφαρμογών</string>
+    <string name="rename_folder">Μετονομασία φακέλου</string>
+    <string name="remove_folder">Αφαίρεση φακέλου</string>
+    <string name="save">Αποθήκευση</string>
+    <string name="select_apps_for_folder">Επιλέξτε εφαρμογές για τον φάκελο</string>
+    <string name="wallpaper">Ταπετσαρία</string>
+    <string name="keep_current">Διατήρηση τρέχουσας</string>
+    <string name="theme_wallpaper_message">Θέλετε να διατηρήσετε την τρέχουσα ταπετσαρία ή να επιλέξετε μια μονόχρωμη που ταιριάζει με το νέο θέμα;</string>
 </resources>

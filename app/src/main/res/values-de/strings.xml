@@ -145,4 +145,15 @@
     <string name="unable_to_open_shortcut">Verknüpfung kann nicht geöffnet werden</string>
     <string name="unable_to_open_app_info">App-Informationen können nicht geöffnet werden</string>
     <string name="bold_font">Fette Schrift</string>
+    <string name="folder">Ordner</string>
+    <string name="set_app">App festlegen</string>
+    <string name="create_folder">Ordner erstellen</string>
+    <string name="edit_folder">Ordner-Apps bearbeiten</string>
+    <string name="rename_folder">Ordner umbenennen</string>
+    <string name="remove_folder">Ordner entfernen</string>
+    <string name="save">Speichern</string>
+    <string name="select_apps_for_folder">Apps für den Ordner auswählen</string>
+    <string name="wallpaper">Hintergrundbild</string>
+    <string name="keep_current">Beibehalten</string>
+    <string name="theme_wallpaper_message">Aktuelles Hintergrundbild behalten oder zu einem einfarbigen Hintergrund passend zum neuen Design wechseln?</string>
 </resources>

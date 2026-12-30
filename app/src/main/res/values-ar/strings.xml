@@ -144,4 +144,15 @@
     <string name="unable_to_open_shortcut">يتعذر فتح الاختصار</string>
     <string name="unable_to_open_app_info">تعذر فتح معلومات التطبيق</string>
     <string name="bold_font">خط عريض</string>
+    <string name="folder">مجلد</string>
+    <string name="set_app">تعيين تطبيق</string>
+    <string name="create_folder">إنشاء مجلد</string>
+    <string name="edit_folder">تعديل تطبيقات المجلد</string>
+    <string name="rename_folder">إعادة تسمية المجلد</string>
+    <string name="remove_folder">إزالة المجلد</string>
+    <string name="save">حفظ</string>
+    <string name="select_apps_for_folder">اختر تطبيقات المجلد</string>
+    <string name="wallpaper">الخلفية</string>
+    <string name="keep_current">الاحتفاظ بالحالية</string>
+    <string name="theme_wallpaper_message">هل تريد الاحتفاظ بالخلفية الحالية أم تغييرها إلى لون موحّد يناسب المظهر الجديد؟</string>
 </resources>

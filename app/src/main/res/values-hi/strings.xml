@@ -147,4 +147,15 @@
     <string name="shortcut_not_found">शॉर्टकट नहीं मिला</string>
     <string name="unable_to_open_shortcut">शॉर्टकट खोलने में असमर्थ</string>
     <string name="bold_font">बोल्ड फ़ॉन्ट</string>
+    <string name="folder">फ़ोल्डर</string>
+    <string name="set_app">ऐप चुनें</string>
+    <string name="create_folder">फ़ोल्डर बनाएं</string>
+    <string name="edit_folder">ऐप बदलें</string>
+    <string name="rename_folder">फ़ोल्डर का नाम बदलें</string>
+    <string name="remove_folder">फ़ोल्डर हटाएं</string>
+    <string name="save">सहेजें</string>
+    <string name="select_apps_for_folder">फ़ोल्डर के लिए ऐप चुनें</string>
+    <string name="wallpaper">वॉलपेपर</string>
+    <string name="keep_current">मौजूदा रखें</string>
+    <string name="theme_wallpaper_message">मौजूदा वॉलपेपर रखें या नई थीम से मिलता हुआ सादा वॉलपेपर लगाएं?</string>
 </resources>
