@@ -11,15 +11,24 @@
 
     <TextView
         android:id="@+id/tvFolderName"
-        style="@style/TextLarge"
+        style="@style/TextSmallBold"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:includeFontPadding="false"
-        android:maxLines="1"
+        android:maxLines="2"
         android:ellipsize="end"
-        android:paddingBottom="8dp"
-        android:textColor="?attr/primaryColor"
+        android:letterSpacing="0.08"
+        android:textAllCaps="true"
+        android:textColor="?attr/primaryColorTrans80"
         tools:text="Social" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="6dp"
+        android:alpha="0.2"
+        android:background="?attr/primaryColor" />
 
     <ScrollView
         android:id="@+id/folderScroll"
